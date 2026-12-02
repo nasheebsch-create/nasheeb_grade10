@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السياحة في صلالة | جوهرة سلطنة عُمان</title>
+    <!-- استدعاء مكتبة Tailwind CSS للتصميم المتجاوب والحديث -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استدعاء خط تجوال العربي من جوجل لتحسين جمالية القراءة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- استدعاء مكتبة FontAwesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        sand: {
+                            50: '#fdfbf7',
+                            100: '#f7f1e3',
+                            500: '#d4a373',
+                            600: '#bc8a5f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-sand-50 text-slate-800 font-sans antialiased selection:bg-emerald-600 selection:text-white">
+
+    <!-- الشريط العلوي (Navigation Bar) -->
+    <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-mountain-sun text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold bg-gradient-to-l from-emerald-800 to-teal-600 bg-clip-text text-transparent">صلالة</span>
+                        <span class="block text-xs text-slate-500 font-medium">أرض اللبان والخريف</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل للشاشات الكبيرة -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-slate-700 hover:text-emerald-600 font-bold transition-colors">الرئيسية</a>
+                    <a href="#about" class="text-slate-700 hover:text-emerald-600 font-bold transition-colors">عن صلالة</a>
+                    <a href="#landmarks" class="text-slate-700 hover:text-emerald-600 font-bold transition-colors">أهم المعالم</a>
+                    <a href="#seasons" class="text-slate-700 hover:text-emerald-600 font-bold transition-colors">مواسم الزيارة</a>
+                    <a href="#planner" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                        خطط لرحلتك
+                    </a>
+                </nav>
+
+                <!-- زر القائمة للهواتف -->
+                <button id="mobile-menu-btn" class="md:hidden p-3 rounded-xl text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 focus:outline-none" aria-label="القائمة">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للهواتف -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#home" class="block px-4 py-3 rounded-xl text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 font-bold">الرئيسية</a>
+            <a href="#about" class="block px-4 py-3 rounded-xl text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 font-bold">عن صلالة</a>
+            <a href="#landmarks" class="block px-4 py-3 rounded-xl text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 font-bold">أهم المعالم</a>
+            <a href="#seasons" class="block px-4 py-3 rounded-xl text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 font-bold">مواسم الزيارة</a>
+            <a href="#planner" class="block px-4 py-3 rounded-xl bg-emerald-600 text-white text-center font-bold mt-4">خطط لرحلتك</a>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- صورة الخلفية مع تدرج لوني -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x1080/064e3b/ffffff?text=طبيعة+صلالة+الخلابة'" 
+                 alt="طبيعة صلالة الخضراء" 
+                 class="w-full h-full object-cover object-center scale-105 animate-pulse-slow">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/60 to-emerald-950/40"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white py-16">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-emerald-200 text-sm font-bold mb-6">
+                <i class="fa-solid fa-sparkles"></i> اكتشف سحر الطبيعة في محافظة ظفار
+            </span>
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight mb-6 leading-tight">
+                صلالة.. حيث يعانق الضباب <br class="hidden sm:block">
+                <span class="text-transparent bg-clip-text bg-gradient-to-l from-emerald-300 to-teal-200">قمم الجبال الخضراء</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg sm:text-xl text-slate-200 mb-10 leading-relaxed font-medium">
+                وجهة سياحية استثنائية تجمع بين الشلالات المتدفقة، العيون المائية العذبة، الشواطئ الفيروزية، وتاريخ اللبان العريق في سلطنة عُمان.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#landmarks" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-lg shadow-xl shadow-emerald-900/30 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                    <span>استكشف المعالم السياحية</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-bold text-lg transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>تعرف على صلالة</span>
+                </a>
+            </div>
+
+            <!-- إحصائيات سريعة -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-16 pt-8 border-t border-white/15">
+                <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-sm">
+                    <div class="text-2xl sm:text-3xl font-black text-emerald-300">+20</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1">عين مائية وشلال</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-sm">
+                    <div class="text-2xl sm:text-3xl font-black text-emerald-300">25°C</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1">متوسط الحرارة بالخريف</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-sm">
+                    <div class="text-2xl sm:text-3xl font-black text-emerald-300">4</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1">مواقع تراث عالمي</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 backdrop-blur-sm">
+                    <div class="text-2xl sm:text-3xl font-black text-emerald-300">100%</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1">كرم الضيافة العُمانية</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم نبذة عن صلالة -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1000&q=80" 
+                             onerror="this.src='https://placehold.co/800x600/047857/ffffff?text=أشجار+اللبان+في+ظفار'" 
+                             alt="ساحل وجبال صلالة" 
+                             class="w-full h-96 object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <!-- بطاقة عائمة -->
+                    <div class="hidden sm:flex items-center gap-4 bg-white p-5 rounded-2xl shadow-xl border border-slate-100 absolute -bottom-6 -left-6 max-w-xs">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-tree text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">أرض اللبان</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">موطن أجود أنواع اللبان الظفاري التاريخي</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-emerald-600 font-bold text-sm tracking-wider uppercase">لؤلؤة بحر العرب</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2 mb-6">لماذا تُعد صلالة الوجهة الأجمل في الخليج؟</h2>
+                    <p class="text-slate-600 leading-relaxed mb-6 text-lg">
+                        تُعد مدينة صلالة العاصمة الإدارية لمحافظة ظفار في سلطنة عُمان، وتتميز بمناخها الفريد الذي يتأثر بالرياح الموسمية (الخريف) بين شهري يونيو وسبتمبر، مما يحول جبالها وسهولها إلى بساط أخضر يكسوه الضباب والرذاذ المنعش.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-sand-50 border border-sand-100">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-1">
+                                <i class="fa-solid fa-water"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-lg">تنوع تضاريسي مذهل</h3>
+                                <p class="text-slate-600 text-sm mt-1">تجمع بين الشواطئ الرملية البيضاء، الجبال الشاهقة، الوديان الخضراء، والصحراء الذهبية في الربع الخالي.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-sand-50 border border-sand-100">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-1">
+                                <i class="fa-solid fa-landmark"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-lg">إرث حضاري وتاريخي عريق</h3>
+                                <p class="text-slate-600 text-sm mt-1">تضم مواقع أثرية مدرجة في قائمة اليونسكو مثل منتزه البليد الأثري، وسمهرم، ووادي دوكة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم أهم المعالم السياحية (تفاعلي مع فلترة ونافذة تفاصيل) -->
+    <section id="landmarks" class="py-20 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-emerald-600 font-bold text-sm">اكتشف روائع ظفار</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2 mb-4">أهم المعالم السياحية في صلالة</h2>
+                <p class="text-slate-600">اختر التصنيف لاستكشاف أجمل الوجهات الطبيعية والتاريخية والشاطئية في صلالة، واضغط على أي معلم لمعرفة التفاصيل.</p>
+            </div>
+
+            <!-- أزرار الفلترة التفاعلية -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12" id="filter-buttons">
+                <button data-filter="all" class="filter-btn active px-6 py-3 rounded-xl font-bold text-sm bg-emerald-600 text-white shadow-md transition-all">
+                    جميع المعالم
+                </button>
+                <button data-filter="nature" class="filter-btn px-6 py-3 rounded-xl font-bold text-sm bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 shadow-sm transition-all">
+                    <i class="fa-solid fa-leaf ml-1"></i> وديان وعيون مائية
+                </button>
+                <button data-filter="beach" class="filter-btn px-6 py-3 rounded-xl font-bold text-sm bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 shadow-sm transition-all">
+                    <i class="fa-solid fa-umbrella-beach ml-1"></i> شواطئ وكهوف
+                </button>
+                <button data-filter="history" class="filter-btn px-6 py-3 rounded-xl font-bold text-sm bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 shadow-sm transition-all">
+                    <i class="fa-solid fa-monument ml-1"></i> معالم تاريخية
+                </button>
+            </div>
+
+            <!-- شبكة بطاقات المعالم -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="landmarks-grid">
+                <!-- سيتم تعبئة البطاقات ديناميكياً عبر JavaScript لسهولة التفاعل وعرض التفاصيل -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم مواسم السياحة في صلالة -->
+    <section id="seasons" class="py-20 bg-emerald-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-emerald-300 font-bold text-sm">متى تزور صلالة؟</span>
+                <h2 class="text-3xl sm:text-4xl font-black mt-2 mb-4">جمال متجدد على مدار العام</h2>
+                <p class="text-emerald-100">تقدم صلالة تجربة سياحية مختلفة ومميزة في كل فصل من فصول السنة.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- موسم الخريف -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-8 hover:bg-white/15 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl mb-6 shadow-lg">
+                        <i class="fa-solid fa-cloud-rain"></i>
+                    </div>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/30 text-emerald-200">يونيو - سبتمبر</span>
+                    <h3 class="text-2xl font-bold mt-4 mb-3">موسم الخريف</h3>
+                    <p class="text-emerald-100 text-sm leading-relaxed">
+                        الموسم الأشهر حيث تتساقط الأمطار الخفيفة والرذاذ، وتكتسي الجبال باللون الأخضر الزمردي وتتدفق الشلالات في وادي دربات.
+                    </p>
+                </div>
+
+                <!-- موسم الصرب -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-8 hover:bg-white/15 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl mb-6 shadow-lg">
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/30 text-amber-200">أكتوبر - نوفمبر</span>
+                    <h3 class="text-2xl font-bold mt-4 mb-3">موسم الصرب</h3>
+                    <p class="text-emerald-100 text-sm leading-relaxed">
+                        فصل الحصاد وتفتح الأزهار البرية، حيث تنقشع السحب وتصبح السماء صافية مع بقاء الطبيعة خضراء والبحر هادئاً ومثالياً للسباحة.
+                    </p>
+                </div>
+
+                <!-- موسم الشتاء -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-8 hover:bg-white/15 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-2xl mb-6 shadow-lg">
+                        <i class="fa-solid fa-wind"></i>
+                    </div>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-sky-500/30 text-sky-200">ديسمبر - مارس</span>
+                    <h3 class="text-2xl font-bold mt-4 mb-3">الموسم الشتوي</h3>
+                    <p class="text-emerald-100 text-sm leading-relaxed">
+                        أجواء معتدلة ومشمسة نهاراً ولطيفة ليلاً، مثالية للتخييم في الصحراء، الرحلات البحرية، ومشاهدة الدلافين والحيتان.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم مخطط الرحلة التفاعلي -->
+    <section id="planner" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-sand-50 to-emerald-50/60 rounded-3xl p-8 sm:p-12 border border-emerald-100 shadow-xl">
+                <div class="text-center mb-8">
+                    <span class="text-emerald-600 font-bold text-sm">أداة تفاعلية للزوار</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">صمم جدولك السياحي في صلالة</h2>
+                    <p class="text-slate-600 text-sm mt-2">اختر مدة إقامتك واهتماماتك لنقترح لك برنامجاً سياحياً متكاملاً</p>
+                </div>
+
+                <form id="trip-form" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">عدد أيام الرحلة</label>
+                        <select id="trip-days" class="w-full p-3.5 rounded-xl bg-white border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none font-medium">
+                            <option value="3">3 أيام (جولة سريعة)</option>
+                            <option value="5" selected>5 أيام (البرنامج المثالي)</option>
+                            <option value="7">7 أيام (استكشاف شامل)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">الاهتمام الرئيسي</label>
+                        <select id="trip-interest" class="w-full p-3.5 rounded-xl bg-white border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none font-medium">
+                            <option value="nature">الطبيعة والشلالات</option>
+                            <option value="beach">الشواطئ والمغامرات البحرية</option>
+                            <option value="culture">التاريخ والتسوق الشعبي</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <button type="submit" class="w-full py-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>إنشاء البرنامج المقترح</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- نتيجة البرنامج المقترح -->
+                <div id="trip-result" class="hidden mt-8 pt-8 border-t border-emerald-200/60">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-lg text-emerald-900"><i class="fa-solid fa-calendar-check ml-2"></i>برنامجك المقترح:</h3>
+                        <button id="copy-plan-btn" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition-colors">
+                            <i class="fa-regular fa-copy ml-1"></i> نسخ الجدول
+                        </button>
+                    </div>
+                    <div id="trip-plan-content" class="space-y-3 text-slate-700 text-sm bg-white p-5 rounded-2xl border border-emerald-100"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة (Footer) مع حقوق النشر المطلوبة -->
+    <footer class="bg-slate-950 text-slate-300 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-mountain-sun"></i>
+                        </div>
+                        <span class="text-2xl font-black text-white">السياحة في صلالة</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        منصة تعريفية تفاعلية تسلط الضوء على المقومات السياحية والطبيعية والتاريخية الفريدة لمدينة صلالة ومحافظة ظفار بسلطنة عُمان.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-emerald-400 transition-colors">الرئيسية</a></li>
+                        <li><a href="#about" class="hover:text-emerald-400 transition-colors">عن صلالة</a></li>
+                        <li><a href="#landmarks" class="hover:text-emerald-400 transition-colors">المعالم السياحية</a></li>
+                        <li><a href="#planner" class="hover:text-emerald-400 transition-colors">مخطط الرحلات</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">معلومات التواصل والطوارئ</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><i class="fa-solid fa-location-dot text-emerald-500 ml-2"></i> محافظة ظفار، سلطنة عُمان</li>
+                        <li><i class="fa-solid fa-phone text-emerald-500 ml-2"></i> طوارئ الشرطة والإسعاف: 9999</li>
+                        <li><i class="fa-solid fa-circle-info text-emerald-500 ml-2"></i> مركز خدمات السياح: 80077799</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- شريط حقوق النشر -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center">
+                <p class="text-base font-bold text-emerald-400 bg-emerald-950/60 px-6 py-3 rounded-2xl border border-emerald-800/50">
+                    جميع الحقوق محفوظة للصف العاشر بمدرسة ناشب للبنين &copy; <span id="current-year">2026</span>
+                </p>
+                <div class="flex items-center gap-4 text-slate-400 text-sm">
+                    <span>صُنع بكل فخر وإتقان</span>
+                    <i class="fa-solid fa-heart text-rose-500"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة منبثقة (Modal) لعرض تفاصيل المعلم السياحي -->
+    <div id="landmark-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all animate-fade-in">
+            <div class="relative h-64 sm:h-80">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <button id="close-modal" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center transition-colors" aria-label="إغلاق">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+                <span id="modal-badge" class="absolute bottom-4 right-4 px-4 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold shadow-md"></span>
+            </div>
+            <div class="p-6 sm:p-8">
+                <h3 id="modal-title" class="text-2xl sm:text-3xl font-black text-slate-900 mb-3"></h3>
+                <div class="flex flex-wrap gap-4 text-xs font-bold text-slate-500 mb-4">
+                    <span id="modal-location" class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-lg"></span>
+                    <span id="modal-best-time" class="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-lg"></span>
+                </div>
+                <p id="modal-desc" class="text-slate-600 leading-relaxed mb-6"></p>
+                <div class="bg-sand-50 p-4 rounded-2xl border border-sand-100">
+                    <h4 class="font-bold text-slate-900 text-sm mb-2"><i class="fa-solid fa-star text-amber-500 ml-1"></i> أبرز الأنشطة المتاحة:</h4>
+                    <p id="modal-activities" class="text-sm text-slate-600"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة تنبيه مخصصة (Toast Notification) بدلاً من alert() -->
+    <div id="toast-msg" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toast-text" class="text-sm font-bold"></span>
+    </div>
+
+    <!-- الكود البرمجي التفاعلي (JavaScript) -->
+    <script>
+        // بيانات أهم المعالم السياحية في صلالة
+        const landmarksData = [
+            {
+                id: 1,
+                title: "وادي دربات",
+                category: "nature",
+                categoryLabel: "وديان وعيون مائية",
+                location: "ولاية طاقة - شرق صلالة",
+                bestTime: "موسم الخريف والصرب",
+                shortDesc: "أحد أجمل الأودية في سلطنة عُمان، يتميز بشلالاته الساحرة، وبحيرته الهادئة المحاطة بالجبال الخضراء والكهوف.",
+                fullDesc: "يُعد وادي دربات حديقة طبيعية متكاملة؛ حيث تتدفق مياهه من أعالي الجبال مكونة شلالات يزيد ارتفاعها عن 30 متراً، وتجتمع في بحيرة عذبة يمكن للزوار التجول فيها بالقوارب وسط الطبيعة البكر.",
+                activities: "ركوب القوارب، المشي الجبلي، التصوير الفوتوغرافي، استكشاف الكهوف الطبيعية.",
+                image: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/059669/ffffff?text=وادي+دربات"
+            },
+            {
+                id: 2,
+                title: "شاطئ المغسيل وكهف المرنيف",
+                category: "beach",
+                categoryLabel: "شواطئ وكهوف",
+                location: "غرب مدينة صلالة",
+                bestTime: "طوال العام",
+                shortDesc: "شاطئ رملي أبيض يمتد لكيلومترات مع تشكيلات صخرية مذهلة ونوافير طبيعية تقذف مياه البحر للأعلى.",
+                fullDesc: "يشتهر شاطئ المغسيل بنوافيره الطبيعية التي تندفع منها مياه البحر بقوة عبر تجاويف صخرية، إلى جانب كهف المرنيف المطل مباشرة على أمواج بحر العرب المتلاطمة.",
+                activities: "مشاهدة النوافير الطبيعية، الجلوس في استراحات كهف المرنيف، التأمل البحري.",
+                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/0284c7/ffffff?text=شاطئ+المغسيل"
+            },
+            {
+                id: 3,
+                title: "منتزه البليد الأثري",
+                category: "history",
+                categoryLabel: "معالم تاريخية",
+                location: "الدهاريز - صلالة",
+                bestTime: "طوال العام",
+                shortDesc: "مدينة أثرية تاريخية مدرجة في قائمة اليونسكو للتراث العالمي، وتضم متحف أرض اللبان الشهير.",
+                fullDesc: "يعود تاريخ مدينة البليد إلى آلاف السنين وكانت ميناءً تجارياً رئيسياً لتصدير اللبان العُماني إلى مختلف حضارات العالم القديم. يضم الموقع متحف أرض اللبان الذي يروي تاريخ السلطنة البحري والحضاري.",
+                activities: "زيارة متحف أرض اللبان، جولة بالعربات الكهربائية بين الآثار، ركوب القوارب في الخور.",
+                image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/b45309/ffffff?text=منتزه+البليد+الأثري"
+            },
+            {
+                id: 4,
+                title: "جبل سمحان",
+                category: "nature",
+                categoryLabel: "وديان وعيون مائية",
+                location: "شرق صلالة - مرباط",
+                bestTime: "أغسطس - أكتوبر",
+                shortDesc: "أعلى قمة جبلية في محافظة ظفار، حيث يقف الزائر فوق السحاب في مشهد بانورامي يحبس الأنفاس.",
+                fullDesc: "يرتفع جبل سمحان لأكثر من 2100 متر فوق سطح البحر، ويشتهر بإطلالته الفريدة فوق طبقة السحب البيضاء، كما يُعد محمية طبيعية تضم الحياة الفطرية النادرة مثل النمر العربي.",
+                activities: "التصوير فوق السحاب، مراقبة النجوم ليلاً، الاستمتاع بالنسيم البارد.",
+                image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/065f46/ffffff?text=جبل+سمحان"
+            },
+            {
+                id: 5,
+                title: "عين رزات",
+                category: "nature",
+                categoryLabel: "وديان وعيون مائية",
+                location: "شرق صلالة",
+                bestTime: "موسم الخريف",
+                shortDesc: "عين مائية عذبة تنبع من سفح الجبل وتحيط بها حدائق غناء وكهف طبيعي جميل.",
+                fullDesc: "تُعد عين رزات من أشهر العيون المائية وأقربها لمدينة صلالة، وتتميز بوفرة مياهها طوال العام ووجود مساحات خضراء واسعة وممرات للمشي تناسب العائلات.",
+                activities: "النزهات العائلية، المشي بين الأشجار، زيارة كهف عين رزات.",
+                image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/15803d/ffffff?text=عين+رزات"
+            },
+            {
+                id: 6,
+                title: "شاطئ الفزايح",
+                category: "beach",
+                categoryLabel: "شواطئ وكهوف",
+                location: "غرب المغسيل",
+                bestTime: "أكتوبر - أبريل",
+                shortDesc: "جوهرة مخفية بمياه فيروزية صافية ورمال ذهبية تحيط بها الجبال الشاهقة من كل جانب.",
+                fullDesc: "يُعتبر شاطئ الفزايح ملاذاً لعشاق الهدوء والطبيعة البكر، حيث تتعانق الجبال الصخرية مع المياه الفيروزية الصافية في لوحة فنية ساحرة.",
+                activities: "التخييم الشاطئي، السباحة في المواسم الهادئة، التصوير الطبيعي.",
+                image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/0369a1/ffffff?text=شاطئ+الفزايح"
+            }
+        ];
+
+        // دالة عرض المعالم السياحية بناءً على التصنيف
+        function renderLandmarks(filter = 'all') {
+            const grid = document.getElementById('landmarks-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? landmarksData 
+                : landmarksData.filter(item => item.category === filter);
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border border-slate-100 transition-all duration-300 flex flex-col group';
+                card.innerHTML = `
+                    <div class="relative h-60 overflow-hidden">
+                        <img src="${item.image}" 
+                             onerror="this.src='${item.fallback}'" 
+                             alt="${item.title}" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-emerald-800 text-xs font-bold shadow">
+                            ${item.categoryLabel}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1.5 text-xs text-slate-500 font-medium mb-2">
+                                <i class="fa-solid fa-location-dot text-emerald-600"></i>
+                                <span>${item.location}</span>
+                            </div>
+                            <h3 class="text-xl font-black text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">${item.title}</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">${item.shortDesc}</p>
+                        </div>
+                        <button onclick="openLandmarkModal(${item.id})" class="w-full py-3 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <span>عرض التفاصيل</span>
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // تفعيل أزرار الفلترة
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-emerald-600', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'text-slate-700');
+                });
+                btn.classList.remove('bg-white', 'text-slate-700');
+                btn.classList.add('bg-emerald-600', 'text-white', 'shadow-md');
+                
+                renderLandmarks(btn.getAttribute('data-filter'));
+            });
+        });
+
+        // فتح نافذة تفاصيل المعلم
+        function openLandmarkModal(id) {
+            const item = landmarksData.find(l => l.id === id);
+            if (!item) return;
+
+            const modalImg = document.getElementById('modal-img');
+            modalImg.src = item.image;
+            modalImg.onerror = () => { modalImg.src = item.fallback; };
+            
+            document.getElementById('modal-badge').textContent = item.categoryLabel;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-location').innerHTML = `<i class="fa-solid fa-location-dot text-emerald-600"></i> ${item.location}`;
+            document.getElementById('modal-best-time').innerHTML = `<i class="fa-regular fa-calendar"></i> أفضل وقت: ${item.bestTime}`;
+            document.getElementById('modal-desc').textContent = item.fullDesc;
+            document.getElementById('modal-activities').textContent = item.activities;
+
+            const modal = document.getElementById('landmark-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // إغلاق النافذة المنبثقة
+        document.getElementById('close-modal').addEventListener('click', () => {
+            const modal = document.getElementById('landmark-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        document.getElementById('landmark-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'landmark-modal') {
+                e.target.classList.add('hidden');
+                e.target.classList.remove('flex');
+            }
+        });
+
+        // قائمة الهواتف
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // إغلاق قائمة الهاتف عند الضغط على رابط
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // مخطط الرحلة التفاعلي
+        document.getElementById('trip-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const days = document.getElementById('trip-days').value;
+            const interest = document.getElementById('trip-interest').value;
+            const contentDiv = document.getElementById('trip-plan-content');
+            
+            const plans = {
+                nature: [
+                    "اليوم 1: زيارة عين رزات وعين جرزيز والاستمتاع بالأجواء الضبابية في سهل أتين.",
+                    "اليوم 2: قضاء اليوم في وادي دربات وركوب القوارب ومشاهدة الشلالات.",
+                    "اليوم 3: الصعود إلى جبل سمحان لمشاهدة السحب من الأعلى وزيارة وادي حشير.",
+                    "اليوم 4: استكشاف عين صحلنوت ومنطقة طوي أعتير (بئر الطيور).",
+                    "اليوم 5: جولة في المزارع الاستوائية وشراء الفواكه الطازجة مثل النارجيل والموز.",
+                    "اليوم 6: زيارة عين أثوم وعين طبرق في موسم تدفق المياه.",
+                    "اليوم 7: جولة حرة في الجبال المحيطة بولاية رخيوت وضلكوت."
+                ],
+                beach: [
+                    "اليوم 1: زيارة شاطئ المغسيل وكهف المرنيف ومشاهدة النوافير الطبيعية.",
+                    "اليوم 2: رحلة استكشافية إلى شاطئ الفزايح الخلاب والاسترخاء على رماله.",
+                    "اليوم 3: زيارة شاطئ الدهاريز والاستمتاع بالممشى البحري.",
+                    "اليوم 4: جولة إلى ولاية مرباط وزيارة شواطئها الصخرية وحصن مرباط.",
+                    "اليوم 5: رحلة بحرية لمشاهدة الدلافين في مياه بحر العرب.",
+                    "اليوم 6: زيارة خور روري (سمهرم) حيث يلتقي الخور بالبحر.",
+                    "اليوم 7: الاستمتاع بغروب الشمس في شاطئ طاقة."
+                ],
+                culture: [
+                    "اليوم 1: زيارة منتزه البليد الأثري ومتحف أرض اللبان.",
+                    "اليوم 2: جولة في سوق الحافة الشعبي لشراء اللبان والبخور الظفاري.",
+                    "اليوم 3: زيارة مدينة سمهرم الأثرية وقلعة طاقة التاريخية.",
+                    "اليوم 4: زيارة محمية وادي دوكة لأشجار اللبان الطبيعية.",
+                    "اليوم 5: جولة في حصن مرباط والبيوت التراثية القديمة.",
+                    "اليوم 6: تذوق المأكولات الظفارية التقليدية مثل المضبي والمشاكيك.",
+                    "اليوم 7: زيارة مهرجان صلالة والفعاليات الثقافية والفنون الشعبية."
+                ]
+            };
+
+            const selectedPlan = plans[interest].slice(0, parseInt(days));
+            contentDiv.innerHTML = selectedPlan.map(day => `<div class="p-2.5 rounded-xl bg-emerald-50/70 font-medium">${day}</div>`).join('');
+            document.getElementById('trip-result').classList.remove('hidden');
+            showToast('تم إنشاء جدولك السياحي بنجاح!');
+        });
+
+        // نسخ الجدول السياحي
+        document.getElementById('copy-plan-btn').addEventListener('click', () => {
+            const text = document.getElementById('trip-plan-content').innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = "برنامجي السياحي في صلالة:\n" + text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('تم نسخ البرنامج السياحي إلى الحافظة');
+        });
+
+        // دالة إظهار التنبيهات
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // تحديث السنة تلقائياً وتشغيل العرض الأولي
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        renderLandmarks('all');
+    </script>
+</body>
+</html>
